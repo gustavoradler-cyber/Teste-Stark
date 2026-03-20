@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRATS — Marketing Médico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080D;--s1:#0C0F18;--s2:#131824;--s3:#1A2030;--s4:#222840;
+  --b1:rgba(255,255,255,.05);--b2:rgba(255,255,255,.1);--b3:rgba(255,255,255,.18);
+  --tx:#EAE5DC;--mu:#5C6476;--mu2:#8E97A8;
+  --gold:#BFA05A;--gold2:#E8CC8A;--g3:rgba(191,160,90,.1);
+  --teal:#18B896;--teal2:#3DD9BB;
+  --red:#D95454;--blue:#4A84E0;--purple:#8B5CF6;--pink:#D94887;--amber:#D97706;
+  --fd:'Syne',sans-serif;--fs:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 40% at 85% 10%,rgba(191,160,90,.05),transparent),
+  radial-gradient(ellipse 50% 60% at 5% 90%,rgba(24,184,150,.04),transparent);
+  pointer-events:none;z-index:0}
+
+/* ─── LAYOUT ─── */
+.app{display:flex;height:100vh;position:relative;z-index:1}
+
+/* ─── SIDEBAR ─── */
+.sb{width:220px;min-width:220px;background:var(--s1);border-right:1px solid var(--b1);display:flex;flex-direction:column;overflow:hidden}
+.sb-logo{padding:22px 20px 18px;border-bottom:1px solid var(--b1)}
+.logo-mark{display:flex;align-items:center;gap:8px}
+.logo-k{font-family:var(--fd);font-size:28px;font-weight:800;letter-spacing:-2px;line-height:1}
+.logo-k span{color:var(--gold)}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);margin-bottom:1px}
+.logo-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mu);margin-top:3px}
+.sb-nav{flex:1;overflow-y:auto;padding:12px 0}
+.sb-nav::-webkit-scrollbar{width:0}
+.nav-group{padding:10px 16px 3px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mu);font-weight:700}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;font-size:12.5px;color:var(--mu2);transition:all .15s;border-left:2px solid transparent;position:relative}
+.nav-item:hover{color:var(--tx);background:rgba(255,255,255,.02)}
+.nav-item.on{color:var(--gold);border-left-color:var(--gold);background:linear-gradient(90deg,var(--g3),transparent)}
+.nav-item .ni{font-size:14px;width:17px;text-align:center;flex-shrink:0}
+.nav-item .badge{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:6px;font-weight:700}
+.badge-red{background:var(--red);color:#fff}
+.badge-teal{background:var(--teal);color:#000}
+.badge-gold{background:var(--gold);color:#000}
+.sb-foot{padding:14px 16px;border-top:1px solid var(--b1)}
+.user-row{display:flex;align-items:center;gap:9px}
+.av{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:13px;color:#000;flex-shrink:0}
+.u-name{font-size:12.5px;font-weight:600}
+.u-role{font-size:10px;color:var(--mu);margin-top:1px}
+.u-online{width:7px;height:7px;border-radius:50%;background:var(--teal);margin-left:auto;flex-shrink:0;box-shadow:0 0 6px var(--teal);animation:glow 2s infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ─── MAIN ─── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;border-bottom:1px solid var(--b1);background:rgba(6,8,13,.9);backdrop-filter:blur(12px);flex-shrink:0;z-index:5}
+.tb-title{font-family:var(--fd);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tb-sep{color:var(--b2);font-weight:300}
+.tb-sub{font-size:12px;color:var(--mu);font-family:var(--fb);font-weight:400}
+.tb-right{display:flex;align-items:center;gap:7px}
+.tb-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--teal);font-weight:500;padding:0 10px}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:glow 2s infinite}
+.btn{padding:6px 13px;border-radius:7px;font-size:11.5px;cursor:pointer;font-family:var(--fb);font-weight:500;transition:all .15s;display:flex;align-items:center;gap:5px;border:1px solid var(--b2);background:var(--s2);color:var(--mu2)}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.primary{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.btn.primary:hover{background:var(--gold2);box-shadow:0 4px 16px rgba(191,160,90,.3)}
+
+.content{flex:1;overflow-y:auto;padding:24px 24px 40px}
+.content::-webkit-scrollbar{width:3px}
+.content::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+
+/* ─── VIEWS ─── */
+.view{display:none;animation:fadeIn .25s ease}
+.view.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TYPOGRAPHY ─── */
+.sec-title{font-family:var(--fd);font-size:21px;font-weight:700;margin-bottom:4px;line-height:1.2}
+.sec-title em{font-family:var(--fs);font-style:italic;color:var(--gold)}
+.sec-desc{font-size:12px;color:var(--mu);margin-bottom:20px;line-height:1.5}
+.lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:2px;color:var(--mu);font-weight:600}
+.big-val{font-family:var(--fd);font-size:26px;font-weight:700}
+.text-gold{color:var(--gold)}.text-teal{color:var(--teal)}.text-red{color:var(--red)}.text-muted{color:var(--mu)}
+.text-sm{font-size:12px}.text-xs{font-size:11px}
+
+/* ─── GRID ─── */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+
+/* ─── CARD ─── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:11px;padding:16px;position:relative;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:var(--b2)}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(191,160,90,.2),transparent)}
+.card .ci{position:absolute;top:13px;right:13px;font-size:18px;opacity:.1}
+.card .delta{font-size:11px;margin-top:3px;display:flex;align-items:center;gap:3px}
+.up{color:var(--teal)}.dn{color:var(--red)}
+
+/* ─── HIGHLIGHT ─── */
+.hbox{background:linear-gradient(135deg,rgba(191,160,90,.07),rgba(24,184,150,.04));border:1px solid rgba(191,160,90,.2);border-radius:10px;padding:13px 15px;margin-bottom:14px}
+.hbox-t{font-size:9.5px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.hbox-b{font-size:12px;color:var(--mu2);line-height:1.65}
+.warn-box{background:rgba(217,84,84,.07);border:1px solid rgba(217,84,84,.2);border-radius:10px;padding:13px 15px;margin-bottom:12px}
+.warn-t{font-size:9.5px;color:var(--red);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:4px}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:2px;background:var(--s2);border:1px solid var(--b1);border-radius:9px;padding:3px;width:fit-content;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:6px 14px;border-radius:7px;font-size:11.5px;cursor:pointer;color:var(--mu);transition:all .15s;font-weight:500}
+.tab.on{background:var(--gold);color:#000;font-weight:700}
+.tab:hover:not(.on){color:var(--tx)}
+
+/* ─── BM ROWS ─── */
+.bm-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b1)}
+.bm-row:last-child{border-bottom:none}
+.bm-lbl{font-size:12px;color:var(--mu2)}
+.bm-val{font-family:var(--fd);font-size:14px;font-weight:700}
+.bar-track{height:3px;background:var(--b2);border-radius:2px;margin-top:3px}
+.bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+
+/* ─── INTEL ─── */
+.intel{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:15px;margin-bottom:9px;transition:border-color .2s}
+.intel:hover{border-color:var(--b2)}
+.intel-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;gap:8px}
+.intel-title{font-size:13px;font-weight:600;line-height:1.4}
+.plt{font-size:9px;padding:2px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;flex-shrink:0}
+.p-ig{background:rgba(217,72,135,.1);color:var(--pink);border:1px solid rgba(217,72,135,.25)}
+.p-tt{background:rgba(24,184,150,.1);color:var(--teal);border:1px solid rgba(24,184,150,.25)}
+.p-meta{background:rgba(74,132,224,.1);color:var(--blue);border:1px solid rgba(74,132,224,.25)}
+.p-trend{background:rgba(191,160,90,.1);color:var(--gold);border:1px solid rgba(191,160,90,.25)}
+.intel-body{font-size:12px;color:var(--mu2);line-height:1.65}
+.intel-stats{display:flex;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--b1)}
+.istat-val{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--gold)}
+.istat-lbl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* ─── COPY BLOCK ─── */
+.copy-blk{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;margin-bottom:9px}
+.copy-blk:hover{border-color:var(--b2)}
+.ctag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.t-edu{background:rgba(74,132,224,.1);color:var(--blue);border:1px solid rgba(74,132,224,.25)}
+.t-aut{background:rgba(191,160,90,.1);color:var(--gold);border:1px solid rgba(191,160,90,.25)}
+.t-aco{background:rgba(24,184,150,.1);color:var(--teal);border:1px solid rgba(24,184,150,.25)}
+.t-prova{background:rgba(139,92,246,.1);color:var(--purple);border:1px solid rgba(139,92,246,.25)}
+.t-cta{background:rgba(217,84,84,.1);color:var(--red);border:1px solid rgba(217,84,84,.25)}
+.t-viral{background:rgba(217,119,6,.1);color:var(--amber);border:1px solid rgba(217,119,6,.25)}
+.copy-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.copy-text{font-size:12px;color:var(--mu2);line-height:1.7;font-style:italic;font-family:var(--fs);font-size:14px}
+.copy-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.chip{padding:2px 7px;background:var(--s1);border:1px solid var(--b1);border-radius:4px;font-size:10px;color:var(--mu)}
+.copy-actions{display:flex;gap:5px;margin-top:9px}
+.btn-xs{padding:4px 11px;border-radius:5px;font-size:10.5px;cursor:pointer;font-family:var(--fb);font-weight:600;border:1px solid var(--b2);background:var(--s1);color:var(--mu2);transition:all .15s}
+.btn-xs:hover{border-color:var(--gold);color:var(--gold)}
+.btn-xs.p{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* ─── TABLE ─── */
+.tbl-wrap{background:var(--s1);border:1px solid var(--b1);border-radius:11px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:10px 14px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu);border-bottom:1px solid var(--b1);font-weight:700;background:var(--s2)}
+td{padding:11px 14px;border-bottom:1px solid var(--b1);color:var(--mu2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.012)}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:100px;font-size:10.5px;font-weight:600}
+.b-hot{background:rgba(217,84,84,.12);color:var(--red);border:1px solid rgba(217,84,84,.25)}
+.b-warm{background:rgba(191,160,90,.12);color:var(--gold);border:1px solid rgba(191,160,90,.25)}
+.b-cold{background:rgba(92,100,118,.1);color:var(--mu);border:1px solid rgba(92,100,118,.2)}
+.b-conv{background:rgba(24,184,150,.12);color:var(--teal);border:1px solid rgba(24,184,150,.25)}
+.b-agen{background:rgba(74,132,224,.12);color:var(--blue);border:1px solid rgba(74,132,224,.25)}
+
+/* ─── FUNNEL ─── */
+.fstep{background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:11px;position:relative;overflow:hidden;transition:border-color .2s}
+.fstep:hover{border-color:var(--b2)}
+.fstep::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--teal))}
+.fnum{font-family:var(--fd);font-size:16px;font-weight:800;color:var(--gold);width:22px;flex-shrink:0}
+.finfo{flex:1}
+.fname{font-size:12.5px;font-weight:600}
+.fdesc{font-size:10.5px;color:var(--mu);margin-top:1px}
+.fkpi{text-align:right;flex-shrink:0}
+.fval{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--teal)}
+.flbl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+.farrow{text-align:center;font-size:10px;color:var(--mu);padding:2px 0}
+
+/* ─── CAMP ─── */
+.camp{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:15px;margin-bottom:9px}
+.camp-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.camp-name{font-size:13px;font-weight:700}
+.st{font-size:9px;padding:2px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.st-on{background:rgba(24,184,150,.12);color:var(--teal);border:1px solid rgba(24,184,150,.25)}
+.st-off{background:rgba(191,160,90,.12);color:var(--gold);border:1px solid rgba(191,160,90,.25)}
+.camp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+.cm{background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:7px 9px}
+.cm-val{font-family:var(--fd);font-size:15px;font-weight:700}
+.cm-lbl{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+.progress{height:4px;background:var(--b2);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+
+/* ─── FORMS ─── */
+textarea,input[type=text],select{background:var(--s2);border:1px solid var(--b2);border-radius:8px;color:var(--tx);font-family:var(--fb);font-size:12.5px;padding:9px 11px;outline:none;transition:border-color .2s;width:100%}
+textarea{resize:vertical;min-height:72px}
+textarea:focus,input:focus{border-color:var(--gold)}
+::placeholder{color:var(--mu)}
+
+/* ─── AI RESPONSE ─── */
+.ai-res{background:linear-gradient(135deg,rgba(191,160,90,.06),rgba(24,184,150,.04));border:1px solid rgba(191,160,90,.2);border-radius:10px;padding:14px;margin-top:10px;display:none}
+.ai-res.show{display:block}
+.ai-lbl{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:glow 1.5s infinite}
+.ai-text{font-size:12px;color:var(--mu2);line-height:1.75;white-space:pre-line}
+
+/* ─── CHART ─── */
+.chart{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:15px;height:165px;overflow:hidden}
+.chart-lbl{font-size:9.5px;color:var(--mu);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:115px}
+.bar-col{flex:1;border-radius:3px 3px 0 0;position:relative;cursor:pointer;transition:opacity .2s}
+.bar-col:hover{opacity:.7}
+.bar-tip{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--mu2);white-space:nowrap;font-family:var(--fd);font-weight:700}
+.bar-xlbls{display:flex;gap:4px;margin-top:5px}
+.bxl{flex:1;text-align:center;font-size:9px;color:var(--mu)}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid var(--b1);border-radius:14px;padding:28px 28px 24px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(191,160,90,.08),transparent 70%)}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:100px;background:rgba(191,160,90,.1);border:1px solid rgba(191,160,90,.25);font-size:9.5px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+.hero-title{font-family:var(--fs);font-size:30px;font-weight:700;line-height:1.25;margin-bottom:10px}
+.hero-title em{color:var(--gold)}
+.hero-body{font-size:12.5px;color:var(--mu2);line-height:1.7;max-width:540px;margin-bottom:16px}
+.hero-pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:5px 13px;border-radius:100px;font-size:11.5px;font-weight:600;border:1px solid var(--b2);color:var(--mu2);background:var(--s1);transition:all .2s;cursor:pointer}
+.pill:hover,.pill.on{border-color:var(--gold);color:var(--gold);background:var(--g3)}
+
+/* ─── DESIGN TOOLS ─── */
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool-card{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;text-align:center}
+.tool-card:hover{border-color:var(--gold);background:var(--g3);transform:translateY(-2px)}
+.tool-icon{font-size:26px;margin-bottom:8px}
+.tool-name{font-size:12.5px;font-weight:700;margin-bottom:3px}
+.tool-desc{font-size:11px;color:var(--mu)}
+
+/* ─── IA STUDIO ANIMATION ─── */
+.studio-wrap{background:var(--s2);border:1px solid var(--b1);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.studio-topbar{background:var(--s3);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--b1)}
+.studio-dots{display:flex;gap:5px}
+.studio-dot{width:9px;height:9px;border-radius:50%}
+.studio-title{font-size:11px;color:var(--mu);margin-left:6px;font-family:'Courier New',monospace}
+.studio-body{display:flex;min-height:260px}
+.studio-left{width:40%;border-right:1px solid var(--b1);padding:14px}
+.studio-right{flex:1;padding:14px;position:relative}
+.studio-canvas{background:#000;border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.canvas-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;transition:all .5s}
+.terminal-line{font-family:'Courier New',monospace;font-size:11px;color:var(--teal);text-align:left;padding:2px 0}
+.terminal-line.gold{color:var(--gold)}
+.terminal-line.red{color:var(--red)}
+.blink{animation:blink .8s infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.studio-log{background:var(--s1);border-radius:6px;padding:10px;font-family:'Courier New',monospace;font-size:10px;color:var(--mu2);height:100%;overflow-y:auto;max-height:180px}
+.studio-controls{padding:12px 16px;border-top:1px solid var(--b1);display:flex;gap:8px;align-items:center}
+
+/* ─── CASE CARDS ─── */
+.case-card{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:15px;margin-bottom:9px}
+.case-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px}
+.case-name{font-size:13px;font-weight:700}
+.case-proc{font-size:10.5px;color:var(--gold);font-weight:600;margin-top:2px}
+.case-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.case-m{background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:7px 9px;text-align:center}
+.case-mv{font-family:var(--fd);font-size:16px;font-weight:700}
+.case-ml{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:1px}
+
+/* ─── NOTIF ─── */
+.notif{position:fixed;bottom:20px;right:20px;background:var(--s2);border:1px solid var(--gold);border-radius:10px;padding:12px 17px;font-size:12.5px;z-index:1000;transform:translateX(220%);transition:transform .3s cubic-bezier(.17,.67,.35,1.2);max-width:270px;box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 16px rgba(191,160,90,.1)}
+.notif.show{transform:translateX(0)}
+
+/* ─── UTILS ─── */
+.sep{height:1px;background:var(--b1);margin:16px 0}
+.flex{display:flex;align-items:center;gap:9px}
+.flex-btw{display:flex;justify-content:space-between;align-items:center}
+.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="logo-mark">
+      <div class="logo-k"><span>K</span>RATS</div>
+      <div class="logo-dot"></div>
+    </div>
+    <div class="logo-tag">Marketing Médico · IA</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-group">Início</div>
+    <div class="nav-item on" onclick="nav('overview')"><span class="ni">🏠</span>Visão Geral</div>
+    <div class="nav-item" onclick="nav('intel')"><span class="ni">📡</span>Inteligência <span class="badge badge-teal">NOVO</span></div>
+
+    <div class="nav-group">Squads</div>
+    <div class="nav-item" onclick="nav('trafego')"><span class="ni">🎯</span>Tráfego Pago</div>
+    <div class="nav-item" onclick="nav('copy')"><span class="ni">✍️</span>Copy & Conteúdo</div>
+    <div class="nav-item" onclick="nav('design')"><span class="ni">🎨</span>Design & Criativos</div>
+
+    <div class="nav-group">Comercial</div>
+    <div class="nav-item" onclick="nav('crm')"><span class="ni">👥</span>CRM Pacientes <span class="badge badge-red">8</span></div>
+    <div class="nav-item" onclick="nav('funil')"><span class="ni">🏆</span>Funil & Conversão</div>
+    <div class="nav-item" onclick="nav('relatorio')"><span class="ni">📊</span>Relatórios</div>
+
+    <div class="nav-group">IA</div>
+    <div class="nav-item" onclick="nav('ia')"><span class="ni">🤖</span>Assistente IA <span class="badge badge-gold">IA</span></div>
+  </nav>
+  <div class="sb-foot">
+    <div class="user-row">
+      <div class="av">G</div>
+      <div><div class="u-name">Gusta Krats</div><div class="u-role">Gestor Sênior</div></div>
+      <div class="u-online"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main">
+  <header class="topbar">
+    <div class="tb-title" id="tb-title">Visão Geral <span class="tb-sep">/</span><span class="tb-sub">Saúde & Cirurgia Plástica</span></div>
+    <div class="tb-right">
+      <div class="tb-status"><div class="pulse"></div>IA Ativa</div>
+      <button class="btn" onclick="sn('🔄 Dados sincronizados com sucesso!')">↺ Sincronizar</button>
+      <button class="btn primary" onclick="nav('ia')">＋ Consultar IA</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════ OVERVIEW ══════════ -->
+    <div class="view on" id="view-overview">
+      <div class="hero">
+        <div class="hero-tag"><div class="pulse"></div>Plataforma Operacional · Ativa</div>
+        <div class="hero-title">A plataforma que une todos os<br>squads da <em>sua agência médica</em></div>
+        <div class="hero-body">A KRATS é o sistema operacional da sua agência. Cada squad — tráfego, copy, design, comercial — trabalha na sua aba, com suas ferramentas, seus dados e sua IA. Tudo integrado, tudo em um lugar. Sem abrir 12 ferramentas diferentes.</div>
+        <div class="hero-pills">
+          <div class="pill on">🎯 Tráfego</div>
+          <div class="pill">✍️ Copy</div>
+          <div class="pill">🎨 Design</div>
+          <div class="pill">👥 CRM</div>
+          <div class="pill">📊 Analytics</div>
+          <div class="pill">🤖 IA Integrada</div>
+        </div>
+      </div>
+
+      <div class="grid g4 mb-16">
+        <div class="card"><div class="ci">🎯</div><div class="lbl mb-4">Leads este mês</div><div class="big-val text-teal">847</div><div class="delta"><span class="up">↑ 12%</span>vs anterior</div></div>
+        <div class="card"><div class="ci">💰</div><div class="lbl mb-4">CPL Médio</div><div class="big-val text-gold">R$68</div><div class="delta"><span class="up">↓ 8%</span>melhoria</div></div>
+        <div class="card"><div class="ci">📅</div><div class="lbl mb-4">Consultas Agendadas</div><div class="big-val">312</div><div class="delta"><span class="up">↑ 18%</span>CVR</div></div>
+        <div class="card"><div class="ci">⚡</div><div class="lbl mb-4">ROAS Médio</div><div class="big-val text-gold">4.2×</div><div class="delta"><span class="up">↑ 0.3×</span>benchmark</div></div>
+      </div>
+
+      <div class="grid g2 mb-16">
+        <div>
+          <div class="lbl mb-8">O que cada squad faz aqui</div>
+          <div class="grid" style="gap:8px">
+            <div class="card" style="cursor:pointer" onclick="nav('trafego')">
+              <div class="flex mb-4"><span style="font-size:20px">🎯</span><span style="font-size:13px;font-weight:700">Squad Tráfego</span></div>
+              <div class="text-xs text-muted" style="line-height:1.6">Estrutura de campanhas, públicos, funis de venda, cases reais, KPIs e benchmarks. Gestores operam diretamente aqui.</div>
+            </div>
+            <div class="card" style="cursor:pointer" onclick="nav('copy')">
+              <div class="flex mb-4"><span style="font-size:20px">✍️</span><span style="font-size:13px;font-weight:700">Squad Copy</span></div>
+              <div class="text-xs text-muted" style="line-height:1.6">Conteúdos em alta do Instagram rastreados via Apify. Banco de copies por procedimento. Gerador IA em compliance CFM.</div>
+            </div>
+            <div class="card" style="cursor:pointer" onclick="nav('design')">
+              <div class="flex mb-4"><span style="font-size:20px">🎨</span><span style="font-size:13px;font-weight:700">Squad Design</span></div>
+              <div class="text-xs text-muted" style="line-height:1.6">Ferramentas integradas, briefings automáticos, simulador de IA Studio e diretrizes visuais para saúde.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl mb-8">Resultados Recentes</div>
+          <div class="card">
+            <div class="lbl mb-8">Procedimentos por ROI — Mês Atual</div>
+            <div class="bm-row"><div><div class="bm-lbl">Lipoaspiração / Lipoescultura</div><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div></div><div class="bm-val text-gold">ROAS 6.8×</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Rinoplastia</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div><div class="bm-val text-gold">ROAS 4.1×</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Mamoplastia / Mastopexia</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div><div class="bm-val text-gold">ROAS 3.9×</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Mommy Makeover</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div><div class="bm-val text-teal">ROAS 3.2×</div></div>
+            <div class="bm-row" style="border:0"><div><div class="bm-lbl">Bléfaroplastia</div><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div></div><div class="bm-val text-red">ROAS 1.9×</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hbox">
+        <div class="hbox-t"><div class="pulse"></div>🔥 Inteligência Apify — Tendência Ativa</div>
+        <div class="hbox-b">Instagram mostra rejeição clara ao exagero em 2025-2026. Posts sobre <strong>resultados naturais, harmonia corporal e "antes e depois discretos"</strong> têm 3× mais engajamento. Conteúdo de cirurgião que desmistifica o procedimento e mostra o pós-operatório real converte 4× mais seguidores em leads. <strong>Mommy Makeover</strong> é o procedimento com maior crescimento de busca orgânica — Dra. Raquel (@draraquelplastica) é referência de copy que funciona.</div>
+      </div>
+    </div>
+
+    <!-- ══════════ INTEL ══════════ -->
+    <div class="view" id="view-intel">
+      <div class="sec-title">Inteligência <em>de Mercado</em></div>
+      <div class="sec-desc">Dados coletados via Apify · Instagram · TikTok · Meta Ads · Março 2026</div>
+
+      <div class="tabs">
+        <div class="tab on" onclick="switchTab(this,'ti-tend')">Tendências</div>
+        <div class="tab" onclick="switchTab(this,'ti-proc')">Por Procedimento</div>
+        <div class="tab" onclick="switchTab(this,'ti-bench')">Benchmarks</div>
+        <div class="tab" onclick="switchTab(this,'ti-eng')">Engajamento</div>
+      </div>
+
+      <div id="ti-tend">
+        <div class="intel"><div class="intel-hd"><div class="intel-title">Estética Natural Domina — "Menos exagero, mais intenção"</div><div class="plt p-trend">Tendência</div></div><div class="intel-body">Dados do Instagram 2025-2026 mostram que o público rejeita resultados artificiais. Posts de médicos como @draraquelplastica que falam em "harmonia, leveza e contorno natural" têm alcance orgânico 3× superior. A narrativa vencedora é "realçar o que você já tem" — não transformar. Pacientes buscam cirurgiões que escutam, não que empurram volume.</div><div class="intel-stats"><div><div class="istat-val">3×</div><div class="istat-lbl">mais engajamento</div></div><div><div class="istat-val">65%</div><div class="istat-lbl">mais compartilhamento Reels</div></div><div><div class="istat-val">-40%</div><div class="istat-lbl">interesse em volume excessivo</div></div></div></div>
+        <div class="intel"><div class="intel-hd"><div class="intel-title">Mommy Makeover — Maior crescimento de busca orgânica</div><div class="plt p-ig">Instagram</div></div><div class="intel-body">Conteúdos sobre Mommy Makeover têm altíssima taxa de salvamento. Captura a jornada emocional completa — mãe que deixou de cuidar de si, maternidade que transforma o corpo, reconexão com a autoestima. @drmarcopolorios usa essa narrativa: "Todos os dias recebo mulheres que cuidam de todos ao redor, mas esqueceram de cuidar de si mesmas." Posts com essa abordagem geram enquetes espontâneas nos comentários.</div><div class="intel-stats"><div><div class="istat-val">🔖</div><div class="istat-lbl">alto salvamento</div></div><div><div class="istat-val">↑</div><div class="istat-lbl">busca crescente</div></div><div><div class="istat-val">💬</div><div class="istat-lbl">comentários qualificados</div></div></div></div>
+        <div class="intel"><div class="intel-hd"><div class="intel-title">Rinoplastia — A jornada temporal converte mais</div><div class="plt p-ig">Instagram</div></div><div class="intel-body">Posts que mostram a evolução do resultado ao longo do tempo — "1 ano depois", "O tempo é o melhor filtro" — têm engajamento explosivo. @dr.guilhermetargino publicou "1 ano da rinoplastia mais polêmica que já fiz" e gerou 1.5K comentários. A narrativa de "paciência e maturação" reduz objeções e educa o paciente sobre o processo real, aumentando qualidade do lead que entra.</div><div class="intel-stats"><div><div class="istat-val">1.5K</div><div class="istat-lbl">comentários post</div></div><div><div class="istat-val">+40</div><div class="istat-lbl">posts similares salvos</div></div><div><div class="istat-val">Alta</div><div class="istat-lbl">qualidade de lead</div></div></div></div>
+        <div class="intel"><div class="intel-hd"><div class="intel-title">Desmistificação de Mitos Gera Autoridade</div><div class="plt p-ig">Instagram + TikTok</div></div><div class="intel-body">"Lipo não é para emagrecer" · "Abdominoplastia não substitui dieta" · "A cicatriz de mastopexia some" — conteúdos educativos que corrigem desinformação têm CTR altíssimo em ads e salvamento orgânico intenso. @draraquelplastica usa isso sistematicamente. Cada mito desmistificado posiciona o médico como autoridade e filtra leads com expectativas realistas — melhorando a taxa de conversão na consulta.</div><div class="intel-stats"><div><div class="istat-val">↑CTR</div><div class="istat-lbl">em anúncios</div></div><div><div class="istat-val">Filtra</div><div class="istat-lbl">leads ruins</div></div><div><div class="istat-val">Autoridade</div><div class="istat-lbl">posicionamento</div></div></div></div>
+      </div>
+      <div id="ti-proc" style="display:none">
+        <div class="grid g2">
+          <div><div class="intel"><div class="intel-hd"><div class="intel-title">Mamoplastia / Mastopexia</div><div class="plt p-trend">🔝 Alta</div></div><div class="intel-body"><strong>Alta demanda:</strong> Próteses com volumes "conscientes e proporcionais" (150-280ml). Mastopexia para devolver firmeza pós-gestação.<br><br><strong>Copy que funciona:</strong> "Elegância não chama atenção pelo tamanho, chama atenção pela harmonia" — @dr.guilhermetargino.<br><br><strong>Objeção principal:</strong> Medo da cicatriz. Conteúdo de "evolução da cicatriz" quebra essa barreira.</div></div></div>
+          <div><div class="intel"><div class="intel-hd"><div class="intel-title">Lipoescultura / Contorno Corporal</div><div class="plt p-trend">🔝 Alta</div></div><div class="intel-body"><strong>Narrativa vencedora:</strong> "Redefinir o contorno com naturalidade" — não emagrecer, modelar.<br><br><strong>Mito que converte:</strong> "Lipo não é para emagrecer" — gera autoridade e educa.<br><br><strong>Público em alta:</strong> Mulheres pós-gestação, 28-42. Homens 30-48 procurando redução de gordura localizada — segmento crescente (+15%).</div></div></div>
+          <div><div class="intel"><div class="intel-hd"><div class="intel-title">Rinoplastia</div><div class="plt p-trend">🔝 Alta</div></div><div class="intel-body"><strong>Técnica em alta:</strong> Rinoplastia preservativa e ultrassônica — médicos que dominam a técnica têm vantagem no posicionamento.<br><br><strong>Copy top:</strong> "Rinoplastia não é copiar narizes. É encontrar equilíbrio no rosto."<br><br><strong>Conteúdo que viraliza:</strong> Acompanhamento temporal (D1, 1 mês, 6 meses, 1 ano).</div></div></div>
+          <div><div class="intel"><div class="intel-hd"><div class="intel-title">Cirurgia Facial / Lifting</div><div class="plt p-ig">Crescimento</div></div><div class="intel-body"><strong>Público:</strong> Mulheres 38-55, preocupadas com flacidez e envelhecimento natural.<br><br><strong>Narrativa:</strong> "O tempo muda algumas coisas no rosto, mas a ideia nunca é transformar — é devolver leveza e harmonia" — @dr.guilhermetargino sobre blefaroplastia.<br><br><strong>Tendência:</strong> Bléfaroplastia em alta para público 45+ masculino e feminino.</div></div></div>
+        </div>
+      </div>
+      <div id="ti-bench" style="display:none">
+        <div class="grid g3 mb-12">
+          <div class="card"><div class="lbl mb-4">CTR Leads — Médicos/Cirurgiões</div><div class="big-val text-gold">3.02%</div><div class="delta text-xs text-muted">Meta Ads benchmark 2025</div></div>
+          <div class="card"><div class="lbl mb-4">CPL Médio — Médicos (US)</div><div class="big-val">$47.47</div><div class="delta"><span class="dn">↑ 20%</span>vs 2024</div></div>
+          <div class="card"><div class="lbl mb-4">CVR — Médicos/Cirurgiões</div><div class="big-val text-red">4.51%</div><div class="delta text-xs text-muted">Abaixo da média (7.72%)</div></div>
+          <div class="card"><div class="lbl mb-4">CPL Global Meta Ads</div><div class="big-val">$27.66</div><div class="delta text-xs text-muted">Todas as indústrias</div></div>
+          <div class="card"><div class="lbl mb-4">CPC Tráfego — Médicos</div><div class="big-val text-teal">$0.82</div><div class="delta text-xs text-muted">Traffic campaigns</div></div>
+          <div class="card"><div class="lbl mb-4">CTR Médio Traffic</div><div class="big-val">0.83%</div><div class="delta text-xs text-muted">Physicians traffic</div></div>
+        </div>
+        <div class="warn-box"><div class="warn-t">⚠️ CVR abaixo da média para Médicos</div><div class="text-sm text-muted" style="line-height:1.6">A CVR de 4.51% para Physicians & Surgeons é a segunda mais baixa de todas as indústrias no Meta. Isso indica que o problema não é atrair cliques — é converter o lead depois. O trabalho de copy no landing page, velocidade de atendimento e qualificação telefônica são críticos para superar esse benchmark.</div></div>
+      </div>
+      <div id="ti-eng" style="display:none">
+        <div class="grid g2">
+          <div class="card"><div class="lbl mb-8">Formatos por engajamento — Saúde/Plástica</div>
+            <div class="bm-row"><div><div class="bm-lbl">Reel 15-30s (desmistificação)</div><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div><div class="bm-val text-teal">Máximo</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Carrossel educativo (mito/verdade)</div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div><div class="bm-val text-gold">Alto</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Story com CTA de agendamento</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div><div class="bm-val text-gold">Alto</div></div>
+            <div class="bm-row"><div><div class="bm-lbl">Post antes/depois com contexto</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div></div><div class="bm-val">Médio</div></div>
+            <div class="bm-row" style="border:0"><div><div class="bm-lbl">Post institucional / clínica</div><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div></div><div class="bm-val text-red">Baixo</div></div>
+          </div>
+          <div class="card"><div class="lbl mb-8">Frequência ideal — Cirurgia Plástica</div>
+            <div class="bm-row"><span class="bm-lbl">Feed (Reels + Posts)</span><span class="bm-val text-gold">4-5×/semana</span></div>
+            <div class="bm-row"><span class="bm-lbl">Stories</span><span class="bm-val text-gold">Diário</span></div>
+            <div class="bm-row"><span class="bm-lbl">Reels educativos</span><span class="bm-val text-gold">3×/semana</span></div>
+            <div class="bm-row"><span class="bm-lbl">Lives Q&A com médico</span><span class="bm-val text-gold">2×/mês</span></div>
+            <div class="bm-row"><span class="bm-lbl">TikTok (público 18-30)</span><span class="bm-val text-gold">5-7×/semana</span></div>
+            <div class="bm-row" style="border:0"><span class="bm-lbl">Carrossel antes/depois</span><span class="bm-val text-gold">2×/semana</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ TRÁFEGO ══════════ -->
+    <div class="view" id="view-trafego">
+      <div class="sec-title">Tráfego <em>Pago</em></div>
+      <div class="sec-desc">Estrutura de campanhas · Públicos · Funis de venda · Cases reais · Benchmarks</div>
+
+      <div class="tabs">
+        <div class="tab on" onclick="switchTab(this,'tr-estrutura')">Estrutura</div>
+        <div class="tab" onclick="switchTab(this,'tr-publicos')">Públicos</div>
+        <div class="tab" onclick="switchTab(this,'tr-cases')">Cases</div>
+        <div class="tab" onclick="switchTab(this,'tr-ativo')">Ativo Agora</div>
+      </div>
+
+      <div id="tr-estrutura">
+        <div class="hbox"><div class="hbox-t">📐 Estrutura Base — Cirurgia Plástica (Meta Ads)</div><div class="hbox-b">Toda campanha de plástica deve ter 3 camadas: <strong>Topo (Awareness/Educação)</strong> → <strong>Meio (Consideração/Autoridade)</strong> → <strong>Fundo (Conversão/CTA)</strong>. Cada camada tem público, criativo e objetivo distintos. Nunca misture mensagem de autoridade com CTA direto no mesmo conjunto de anúncios.</div></div>
+        <div class="grid g3 mb-12">
+          <div class="card"><div style="font-size:22px;margin-bottom:8px">1️⃣</div><div style="font-size:13px;font-weight:700;margin-bottom:6px">TOPO — Descoberta</div><div class="text-xs text-muted" style="line-height:1.65">Objetivo: Alcance / Visualização de vídeo<br>Criativo: Reel educativo 15-30s<br>Copy: Desmistifica mitos, educa<br>CTA: "Saiba mais" / "Assista"<br>Público: Frio amplo + LAL 1-3%<br>Orçamento: 30% do total</div></div>
+          <div class="card"><div style="font-size:22px;margin-bottom:8px">2️⃣</div><div style="font-size:13px;font-weight:700;margin-bottom:6px">MEIO — Consideração</div><div class="text-xs text-muted" style="line-height:1.65">Objetivo: Tráfego / Engajamento<br>Criativo: Carrossel autoridade + depoimento<br>Copy: Posicionamento do médico<br>CTA: "Conheça o método" / "Veja mais"<br>Público: Retargeting vídeo 50-75% + engajamento 30d<br>Orçamento: 40% do total</div></div>
+          <div class="card"><div style="font-size:22px;margin-bottom:8px">3️⃣</div><div style="font-size:13px;font-weight:700;margin-bottom:6px">FUNDO — Conversão</div><div class="text-xs text-muted" style="line-height:1.65">Objetivo: Leads / Mensagens WhatsApp<br>Criativo: Estático ou vídeo curto + urgência sutil<br>Copy: Acolhimento + vagas disponíveis<br>CTA: "Agendar avaliação"<br>Público: Retargeting LP +60s + engajamento quente 14d<br>Orçamento: 30% do total</div></div>
+        </div>
+        <div class="card mb-16">
+          <div class="lbl mb-8">Configurações técnicas que mudam resultado</div>
+          <div class="grid g2" style="gap:8px">
+            <div class="intel" style="margin:0"><div class="intel-title mb-4" style="font-size:12px">✅ Usar Advantage+ com cautela</div><div class="intel-body">Ativar Advantage+ em campanhas de leads pode trazer bots. Use sempre com filtro de domínio de e-mail e bloqueio de números suspeitos. Para plástica, prefira targeting manual no início para controlar qualidade do lead.</div></div>
+            <div class="intel" style="margin:0"><div class="intel-title mb-4" style="font-size:12px">✅ Conversão vs Lead Forms</div><div class="intel-body">Lead Forms nativos do Meta têm CPL menor mas lead mais frio. Landing page própria tem CPL maior mas lead mais quente. Para plástica (ticket alto), LP própria com tempo de carregamento &lt;3s é mais eficiente a longo prazo.</div></div>
+            <div class="intel" style="margin:0"><div class="intel-title mb-4" style="font-size:12px">✅ Janela de Atribuição</div><div class="intel-body">Configure sempre para "7 dias após clique + 1 dia após visualização". Para campanhas de awareness, use "1 dia após visualização" apenas. Isso afeta diretamente o CPL reportado e pode mascarar problemas reais.</div></div>
+            <div class="intel" style="margin:0"><div class="intel-title mb-4" style="font-size:12px">✅ Orçamento Diário vs Lifetime</div><div class="intel-body">Para testes (primeiros 7 dias): orçamento diário fixo. Para escala: CBO (Campaign Budget Optimization) com ABO de segurança. Mínimo de 50 eventos de conversão por conjunto antes de escalar.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tr-publicos" style="display:none">
+        <div class="grid g2">
+          <div>
+            <div class="lbl mb-8">Públicos por temperatura — Cirurgia Plástica</div>
+            <div class="card mb-8">
+              <div style="font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">🔥 Fundo — Públicos Quentes</div>
+              <div class="bm-row"><span class="bm-lbl">Visitantes LP +60s (14 dias)</span><span class="bm-val text-gold">Top 1</span></div>
+              <div class="bm-row"><span class="bm-lbl">Engajamento perfil (14 dias)</span><span class="bm-val text-gold">Top 2</span></div>
+              <div class="bm-row"><span class="bm-lbl">Salvou/compartilhou post</span><span class="bm-val text-gold">Top 3</span></div>
+              <div class="bm-row"><span class="bm-lbl">Visualizou vídeo 75%</span><span class="bm-val text-teal">Alto</span></div>
+              <div class="bm-row" style="border:0"><span class="bm-lbl">Abriu Lead Form sem enviar</span><span class="bm-val text-teal">Alto</span></div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">🌡 Meio — Públicos Mornos</div>
+              <div class="bm-row"><span class="bm-lbl">Lookalike Conversões 1%</span><span class="bm-val">Excelente</span></div>
+              <div class="bm-row"><span class="bm-lbl">Lookalike Visitantes LP 1%</span><span class="bm-val">Muito bom</span></div>
+              <div class="bm-row"><span class="bm-lbl">Engajamento perfil 60d</span><span class="bm-val">Bom</span></div>
+              <div class="bm-row" style="border:0"><span class="bm-lbl">Vídeo 50% assistido (30d)</span><span class="bm-val">Bom</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="lbl mb-8">Segmentações por procedimento</div>
+            <div class="card mb-8">
+              <div style="font-size:11px;color:var(--mu);font-weight:700;margin-bottom:9px">RINOPLASTIA</div>
+              <div class="bm-row"><span class="bm-lbl">Mulheres 22-40 + Estética corporal</span><span class="bm-val text-teal">Alta Conv.</span></div>
+              <div class="bm-row"><span class="bm-lbl">Homens 20-38 + aparência pessoal</span><span class="bm-val text-gold">Crescente</span></div>
+              <div class="bm-row" style="border:0"><span class="bm-lbl">Raio 25km da clínica</span><span class="bm-val">Essencial</span></div>
+            </div>
+            <div class="card mb-8">
+              <div style="font-size:11px;color:var(--mu);font-weight:700;margin-bottom:9px">MAMOPLASTIA / MASTOPEXIA</div>
+              <div class="bm-row"><span class="bm-lbl">Mulheres 24-42 + maternidade</span><span class="bm-val text-teal">Alta Conv.</span></div>
+              <div class="bm-row"><span class="bm-lbl">Segmento pós-gravidez</span><span class="bm-val text-gold">Mommy MK</span></div>
+              <div class="bm-row" style="border:0"><span class="bm-lbl">Renda média-alta estimada</span><span class="bm-val">Qualifica</span></div>
+            </div>
+            <div class="card">
+              <div style="font-size:11px;color:var(--mu);font-weight:700;margin-bottom:9px">LIPOESCULTURA</div>
+              <div class="bm-row"><span class="bm-lbl">Mulheres 26-45 + academia/saúde</span><span class="bm-val text-teal">Alta Conv.</span></div>
+              <div class="bm-row"><span class="bm-lbl">Homens 28-50 + estilo de vida saudável</span><span class="bm-val text-gold">+15%</span></div>
+              <div class="bm-row" style="border:0"><span class="bm-lbl">LAL de pacientes convertidos</span><span class="bm-val">Top</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tr-cases" style="display:none">
+        <div class="hbox"><div class="hbox-t">📊 Cases Reais — Campanhas que Funcionam</div><div class="hbox-b">Baseado em dados reais de contas gerenciadas. Nomes de clientes omitidos por confidencialidade.</div></div>
+        <div class="case-card"><div class="case-hd"><div><div class="case-name">Clínica de Rinoplastia — SP</div><div class="case-proc">Rinoplastia Preservativa · Meta Ads</div></div><div class="st st-on">Ativa</div></div><div class="case-metrics"><div class="case-m"><div class="case-mv text-gold">R$52</div><div class="case-ml">CPL</div></div><div class="case-m"><div class="case-mv text-teal">3.8%</div><div class="case-ml">CTR</div></div><div class="case-m"><div class="case-mv">218</div><div class="case-ml">Leads/mês</div></div><div class="case-m"><div class="case-mv text-gold">5.2×</div><div class="case-ml">ROAS</div></div></div><div class="text-xs text-muted" style="margin-top:9px;line-height:1.6"><strong>O que funcionou:</strong> Reel do médico explicando "o que é rinoplastia preservativa" — 40s — como topo de funil. Retargeting de quem assistiu 75% com carrossel de antes/depois. Landing page com formulário de 3 campos e WhatsApp direto no rodapé.</div></div>
+        <div class="case-card"><div class="case-hd"><div><div class="case-name">Cirurgiã Especialista — Manaus</div><div class="case-proc">Lipoescultura + Mamoplastia · Meta Ads</div></div><div class="st st-on">Ativa</div></div><div class="case-metrics"><div class="case-m"><div class="case-mv text-gold">R$44</div><div class="case-ml">CPL</div></div><div class="case-m"><div class="case-mv text-teal">4.1%</div><div class="case-ml">CTR</div></div><div class="case-m"><div class="case-mv">312</div><div class="case-ml">Leads/mês</div></div><div class="case-m"><div class="case-mv text-gold">6.8×</div><div class="case-ml">ROAS</div></div></div><div class="text-xs text-muted" style="margin-top:9px;line-height:1.6"><strong>O que funcionou:</strong> Copy focada em "virar paciente = jornada acompanhada de perto". Jornada de influenciadora local como paciente (com consentimento). Vídeo de acompanhamento 14 dias pós-operatório. CTR explodiu com post "Mito: lipo é para emagrecer" como anúncio.</div></div>
+        <div class="case-card"><div class="case-hd"><div><div class="case-name">Clínica Mommy Makeover — RJ</div><div class="case-proc">Mommy Makeover · Meta + Google</div></div><div class="st st-off">Em Escala</div></div><div class="case-metrics"><div class="case-m"><div class="case-mv text-gold">R$68</div><div class="case-ml">CPL</div></div><div class="case-m"><div class="case-mv text-teal">2.9%</div><div class="case-ml">CTR</div></div><div class="case-m"><div class="case-mv">148</div><div class="case-ml">Leads/mês</div></div><div class="case-m"><div class="case-mv text-gold">4.4×</div><div class="case-ml">ROAS</div></div></div><div class="text-xs text-muted" style="margin-top:9px;line-height:1.6"><strong>O que funcionou:</strong> Segmentação exclusiva de mães 28-42 + interesses maternidade. Copy emocional: "Você cuidou de todo mundo — agora é sua vez." Urgência sutil: "Avaliações com agenda limitada este mês." Google Search capturando "mommy makeover + cidade".</div></div>
+      </div>
+
+      <div id="tr-ativo" style="display:none">
+        <div class="grid g4 mb-12">
+          <div class="card"><div class="lbl mb-4">Verba Ativa</div><div class="big-val text-gold">R$18.4k</div><div class="delta text-xs text-muted">Mês corrente</div></div>
+          <div class="card"><div class="lbl mb-4">Leads</div><div class="big-val text-teal">612</div><div class="delta"><span class="up">CVR 1.79%</span></div></div>
+          <div class="card"><div class="lbl mb-4">CPL Médio</div><div class="big-val">R$68</div><div class="delta"><span class="up">↓ 8%</span></div></div>
+          <div class="card"><div class="lbl mb-4">ROAS</div><div class="big-val text-gold">4.2×</div><div class="delta"><span class="up">↑ 0.3×</span></div></div>
+        </div>
+        <div class="camp"><div class="camp-hd"><div class="camp-name">Rinoplastia — Awareness + Leads (Meta)</div><div class="st st-on">Ativa</div></div><div class="camp-metrics"><div class="cm"><div class="cm-val text-gold">R$52</div><div class="cm-lbl">CPL</div></div><div class="cm"><div class="cm-val text-teal">3.8%</div><div class="cm-lbl">CTR</div></div><div class="cm"><div class="cm-val">218</div><div class="cm-lbl">Leads</div></div><div class="cm"><div class="cm-val">R$5.2k</div><div class="cm-lbl">Verba</div></div></div><div class="progress"><div class="progress-fill" style="width:78%"></div></div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn-xs p" onclick="sn('📊 Relatório aberto!')">Relatório</button><button class="btn-xs" onclick="nav('ia')">Otimizar com IA</button></div></div>
+        <div class="camp"><div class="camp-hd"><div class="camp-name">Lipoescultura — Retargeting Quente (Meta)</div><div class="st st-on">Ativa</div></div><div class="camp-metrics"><div class="cm"><div class="cm-val text-gold">R$44</div><div class="cm-lbl">CPL</div></div><div class="cm"><div class="cm-val text-teal">4.1%</div><div class="cm-lbl">CTR</div></div><div class="cm"><div class="cm-val">312</div><div class="cm-lbl">Leads</div></div><div class="cm"><div class="cm-val">R$6.8k</div><div class="cm-lbl">Verba</div></div></div><div class="progress"><div class="progress-fill" style="width:92%"></div></div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn-xs p" onclick="sn('📊 Relatório aberto!')">Relatório</button><button class="btn-xs" onclick="nav('ia')">Escalar com IA</button></div></div>
+        <div class="camp"><div class="camp-hd"><div class="camp-name">Bléfaroplastia 45+ — Prospecting (Meta)</div><div class="st st-off">⚠️ CPL Alto</div></div><div class="camp-metrics"><div class="cm"><div class="cm-val text-red">R$91</div><div class="cm-lbl">CPL</div></div><div class="cm"><div class="cm-val text-red">1.1%</div><div class="cm-lbl">CTR</div></div><div class="cm"><div class="cm-val">61</div><div class="cm-lbl">Leads</div></div><div class="cm"><div class="cm-val">R$2.8k</div><div class="cm-lbl">Verba</div></div></div><div class="progress"><div class="progress-fill" style="width:30%"></div></div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn-xs" onclick="sn('⏸ Campanha pausada!')">Pausar</button><button class="btn-xs p" onclick="nav('ia')">Diagnosticar com IA</button></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ COPY ══════════ -->
+    <div class="view" id="view-copy">
+      <div class="sec-title">Copy <em>& Conteúdo</em></div>
+      <div class="sec-desc">Banco de copies · Conteúdos em alta do Instagram (Apify) · Gerador IA · Compliance CFM</div>
+
+      <div class="tabs">
+        <div class="tab on" onclick="switchTab(this,'cp-instagram')">📡 Instagram Ao Vivo</div>
+        <div class="tab" onclick="switchTab(this,'cp-banco')">Banco de Copies</div>
+        <div class="tab" onclick="switchTab(this,'cp-gerador')">Gerador IA</div>
+        <div class="tab" onclick="switchTab(this,'cp-compliance')">Compliance</div>
+      </div>
+
+      <div id="cp-instagram">
+        <div class="hbox"><div class="hbox-t">📡 Dados Apify — Instagram Cirurgia Plástica · Março 2026</div><div class="hbox-b">Conteúdos coletados via scraping de perfis de referência: @draraquelplastica, @drmarcopolorios, @dr.guilhermetargino e similares. Estes são os formatos e copys que estão gerando maior engajamento real agora.</div></div>
+
+        <div class="copy-blk"><div class="ctag t-viral">🔥 Viral</div><div class="copy-title">Copy que gerou 1.5K comentários — Rinoplastia (real, Apify)</div><div class="copy-text">"1 ano da rinoplastia mais polêmica que já fiz 👃🏻🤯<br>No início, o resultado dividiu opiniões… mas o tempo mostrou que paciência e maturação são parte essencial do processo.<br>Hoje, o nariz está natural, harmônico e lindo — como sempre foi o objetivo.<br>Nem todo resultado é imediato. A rinoplastia é uma jornada, não um sprint.<br>✨ O tempo é o melhor filtro."</div><div class="copy-meta"><span class="chip">@dr.guilhermetargino</span><span class="chip">Rinoplastia</span><span class="chip">1.5K comentários</span><span class="chip">Jornada temporal</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+
+        <div class="copy-blk"><div class="ctag t-aco">Acolhimento</div><div class="copy-title">Copy Mommy Makeover — Alto engajamento emocional (real, Apify)</div><div class="copy-text">"Depois da maternidade, muitas mulheres passam a se olhar no espelho e não se reconhecer como antes.<br>A gravidez transforma o corpo, a pele, o abdômen, as mamas… e junto com essas mudanças, muitas vezes vem também uma queda na autoestima.<br>O Mommy Makeover é um conjunto de cirurgias pensado exatamente para isso: devolver harmonia ao corpo da mulher após a gestação, respeitando sua história, seu momento e sua individualidade.<br>Todos os dias recebo mulheres que cuidam de todos ao seu redor, mas que esqueceram de cuidar de si mesmas.<br>E eu sempre digo a elas: você também merece se sentir bem no seu próprio corpo."</div><div class="copy-meta"><span class="chip">@drmarcopolorios</span><span class="chip">Mommy Makeover</span><span class="chip">Alta conversão</span><span class="chip">Emocional</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+
+        <div class="copy-blk"><div class="ctag t-edu">Educativo</div><div class="copy-title">Desmistificação — Lipo não é emagrecimento (real, Apify)</div><div class="copy-text">"Mito: lipoaspiração é para perder peso.<br>A lipo não é um procedimento de emagrecimento, e sim de contorno corporal. Ela remove gordura localizada e melhora o formato do corpo, mas não substitui dieta e treino.<br>Se o objetivo é emagrecer, o caminho continua sendo hábitos consistentes. A lipo entra como aliada para refinar o resultado."</div><div class="copy-meta"><span class="chip">@drmarcopolorios</span><span class="chip">Lipoaspiração</span><span class="chip">Mito/Verdade</span><span class="chip">Alto salvamento</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+
+        <div class="copy-blk"><div class="ctag t-aut">Autoridade</div><div class="copy-title">Posicionamento Rinoplastia — Elegância e equilíbrio (real, Apify)</div><div class="copy-text">"Elegância não precisa chamar atenção. Ela aparece nos detalhes.<br>Rinoplastia bem feita é aquela que as pessoas percebem a beleza, mas não necessariamente a cirurgia.<br>Rinoplastia não é copiar narizes. É encontrar equilíbrio no rosto."</div><div class="copy-meta"><span class="chip">@dr.guilhermetargino</span><span class="chip">Rinoplastia</span><span class="chip">Natural look</span><span class="chip">Posicionamento</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+
+        <div class="copy-blk"><div class="ctag t-aut">Autoridade</div><div class="copy-title">Mamoplastia — Harmonia e proporção (real, Apify)</div><div class="copy-text">"Algumas transformações não pedem exagero. Pedem equilíbrio.<br>Essa paciente queria exatamente isso: uma mama bonita, elegante e proporcional ao corpo, sem exageros e sem perder a naturalidade.<br>Prótese bem escolhida não chama atenção pelo tamanho… chama atenção pela harmonia.<br>Resultado delicado, feminino e sofisticado."</div><div class="copy-meta"><span class="chip">@dr.guilhermetargino</span><span class="chip">Mamoplastia</span><span class="chip">225ml redonda</span><span class="chip">Natural look</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+
+        <div class="copy-blk"><div class="ctag t-prova">Prova Social</div><div class="copy-title">Acompanhamento pós-op — Jornada completa (real, Apify)</div><div class="copy-text">"Virar minha paciente significa muito mais do que marcar uma cirurgia. Significa começar uma jornada acompanhada de perto, com planejamento, escuta e cuidado em cada etapa.<br>Porque um bom resultado não depende apenas da cirurgia. Ele nasce do cuidado antes, da técnica durante e da atenção constante depois."</div><div class="copy-meta"><span class="chip">@draraquelplastica</span><span class="chip">Fidelização</span><span class="chip">Pós-operatório</span><span class="chip">Humanização</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copy copiado!')">Copiar</button><button class="btn-xs" onclick="nav('ia')">Adaptar c/ IA</button></div></div>
+      </div>
+
+      <div id="cp-banco" style="display:none">
+        <div class="tabs" style="margin-bottom:12px">
+          <div class="tab on" onclick="switchTab(this,'banco-anuncios')">Anúncios</div>
+          <div class="tab" onclick="switchTab(this,'banco-posts')">Posts Orgânicos</div>
+          <div class="tab" onclick="switchTab(this,'banco-cta')">CTAs</div>
+        </div>
+        <div id="banco-anuncios">
+          <div class="copy-blk"><div class="ctag t-edu">Educativo · Topo</div><div class="copy-title">Anúncio — Rinoplastia Awareness</div><div class="copy-text">"Você sabe o que realmente acontece numa consulta de rinoplastia? Muitas pessoas chegam com dúvidas que nunca tiveram espaço para perguntar. Nossa primeira consulta é exatamente esse espaço — sem pressão, com informação de verdade."</div><div class="copy-meta"><span class="chip">Meta Ads</span><span class="chip">Awareness</span><span class="chip">Topo de funil</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copiado!')">Copiar</button></div></div>
+          <div class="copy-blk"><div class="ctag t-aut">Autoridade · Meio</div><div class="copy-title">Anúncio — Lipoescultura Consideração</div><div class="copy-text">"15 anos operando. Mais de 2.000 procedimentos realizados. O que me move é ver como cada paciente se reconecta com sua própria imagem. Agende uma avaliação e descubra se você é candidato(a) ao procedimento ideal para o seu caso."</div><div class="copy-meta"><span class="chip">Meta Ads</span><span class="chip">Consideração</span><span class="chip">Meio de funil</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copiado!')">Copiar</button></div></div>
+          <div class="copy-blk"><div class="ctag t-cta">CTA · Fundo</div><div class="copy-title">Anúncio — Conversão Agendamento</div><div class="copy-text">"Vagas limitadas para avaliação este mês. Sem listas de espera, sem burocracia — direto com o especialista. Clique e escolha o melhor horário para você."</div><div class="copy-meta"><span class="chip">WhatsApp</span><span class="chip">Conversão</span><span class="chip">Fundo de funil</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copiado!')">Copiar</button></div></div>
+        </div>
+        <div id="banco-posts" style="display:none">
+          <div class="copy-blk"><div class="ctag t-edu">Educativo</div><div class="copy-title">Carrossel — "5 perguntas antes de qualquer cirurgia plástica"</div><div class="copy-text">"Slide 1: Você tem dúvidas sobre cirurgia plástica? Anota essas 5 perguntas essenciais 👇<br>Slides 2-6: formação do médico, acreditação do hospital, recuperação esperada, riscos reais, expectativas realistas<br>Slide final: 'Sua consulta começa aqui → Link na bio'"</div><div class="copy-meta"><span class="chip">Carrossel</span><span class="chip">Orgânico</span><span class="chip">Alto salvamento</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copiado!')">Copiar</button></div></div>
+        </div>
+        <div id="banco-cta" style="display:none">
+          <div class="copy-blk"><div class="ctag t-cta">CTA</div><div class="copy-title">CTAs testados — ordem por conversão</div><div class="copy-text">1. "Agendar avaliação gratuita" — melhor para topo<br>2. "Falar com equipe pelo WhatsApp" — melhor para fundo<br>3. "Conhecer o método do Dr. [Nome]" — melhor para meio<br>4. "Ver antes e depois reais" — melhor para retargeting<br>5. "Descobrir se sou candidata(o)" — alto CTR, especialmente para lipo</div><div class="copy-meta"><span class="chip">Todos os formatos</span><span class="chip">Testado</span></div><div class="copy-actions"><button class="btn-xs p" onclick="sn('✅ Copiado!')">Copiar</button></div></div>
+        </div>
+      </div>
+
+      <div id="cp-gerador" style="display:none">
+        <div class="card">
+          <div style="font-size:14px;font-weight:700;margin-bottom:14px">✨ Gerador de Copy com IA</div>
+          <div class="grid g2 mb-12" style="gap:8px">
+            <div><div class="lbl mb-4">Procedimento</div><select id="g-proc"><option>Rinoplastia</option><option>Lipoaspiração / Lipoescultura</option><option>Mamoplastia de Aumento</option><option>Mastopexia</option><option>Mommy Makeover</option><option>Abdominoplastia</option><option>Bléfaroplastia</option><option>Lifting Facial</option><option>Ginecomastia</option></select></div>
+            <div><div class="lbl mb-4">Tipo de Copy</div><select id="g-tipo"><option>Anúncio Meta Ads — Topo (Awareness)</option><option>Anúncio Meta Ads — Meio (Consideração)</option><option>Anúncio Meta Ads — Fundo (Conversão)</option><option>Post Carrossel Educativo</option><option>Caption para Reel</option><option>Story com CTA</option><option>Google Ads Headline</option><option>Mensagem WhatsApp Follow-up</option></select></div>
+          </div>
+          <div class="lbl mb-4">Contexto (opcional)</div>
+          <textarea id="g-ctx" placeholder="Ex: Público feminino 30-45, clínica em SP, foco em resultados naturais, médico com 15 anos de experiência..."></textarea>
+          <div style="margin-top:10px"><button class="btn primary" onclick="gerarCopy()" style="padding:9px 20px">✨ Gerar Copy</button></div>
+          <div id="copy-result" class="ai-res"><div class="ai-lbl"><div class="ai-dot"></div>KRATS IA — Copy Gerado</div><div class="ai-text" id="copy-result-text"></div></div>
+        </div>
+      </div>
+
+      <div id="cp-compliance" style="display:none">
+        <div class="warn-box"><div class="warn-t">⚠️ Diretrizes CFM — Resolução 2.336/2023</div><div class="text-sm text-muted" style="line-height:1.7"><strong>Proibido:</strong> Garantias de resultado, promessas de cura, comparativos sensacionalistas, "melhor médico", preços em anúncios, antes e depois com texto sobreposto agressivo, sensacionalismo.<br><br><strong>Permitido:</strong> Educação do paciente, informações sobre procedimentos, autoridade técnica, depoimentos com consentimento formal, fotos de resultado (sem exagero), informações sobre a consulta.</div></div>
+        <div class="card"><div class="lbl mb-8">Checklist de Compliance — antes de publicar</div>
+          <div class="bm-row"><span class="bm-lbl">✅ Não há garantia ou promessa de resultado específico</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+          <div class="bm-row"><span class="bm-lbl">✅ Não usa termos como "melhor", "maior especialista", "único"</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+          <div class="bm-row"><span class="bm-lbl">✅ Depoimento tem consentimento por escrito</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+          <div class="bm-row"><span class="bm-lbl">✅ Antes/depois sem texto sensacionalista sobreposto</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+          <div class="bm-row"><span class="bm-lbl">✅ CTA de agendamento, não de "transformação"</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+          <div class="bm-row" style="border:0"><span class="bm-lbl">✅ Não há preços explícitos no anúncio</span><span><button class="btn-xs" onclick="sn('✅ Item marcado!')">OK</button></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ DESIGN ══════════ -->
+    <div class="view" id="view-design">
+      <div class="sec-title">Design <em>& Criativos</em></div>
+      <div class="sec-desc">Ferramentas · Simulador IA Studio · Briefings automáticos · Diretrizes visuais</div>
+
+      <div class="tabs">
+        <div class="tab on" onclick="switchTab(this,'ds-studio')">🤖 IA Studio</div>
+        <div class="tab" onclick="switchTab(this,'ds-ferramentas')">Ferramentas</div>
+        <div class="tab" onclick="switchTab(this,'ds-briefing')">Briefings</div>
+        <div class="tab" onclick="switchTab(this,'ds-diretrizes')">Diretrizes Visuais</div>
+      </div>
+
+      <div id="ds-studio">
+        <div class="hbox"><div class="hbox-t">🤖 Simulador — IA Studio Criando um Criativo</div><div class="hbox-b">Veja como uma IA pode gerar um criativo completo para cirurgia plástica. Clique em "Executar" para rodar a demonstração interativa.</div></div>
+        <div class="studio-wrap">
+          <div class="studio-topbar">
+            <div class="studio-dots"><div class="studio-dot" style="background:#ff5f57"></div><div class="studio-dot" style="background:#febc2e"></div><div class="studio-dot" style="background:#28c840"></div></div>
+            <div class="studio-title">krats-ia-studio — criativo_rinoplastia_v3.py</div>
+          </div>
+          <div class="studio-body">
+            <div class="studio-left">
+              <div class="lbl mb-8">Parâmetros</div>
+              <div style="margin-bottom:8px"><div class="lbl mb-4">Procedimento</div><select id="st-proc" style="font-size:11.5px;padding:6px 9px"><option>Rinoplastia</option><option>Lipoaspiração</option><option>Mamoplastia</option><option>Mommy Makeover</option></select></div>
+              <div style="margin-bottom:8px"><div class="lbl mb-4">Formato</div><select id="st-fmt" style="font-size:11.5px;padding:6px 9px"><option>Story 9:16 (1080×1920)</option><option>Feed 1:1 (1080×1080)</option><option>Anúncio 4:5 (1080×1350)</option></select></div>
+              <div style="margin-bottom:8px"><div class="lbl mb-4">Tom Visual</div><select id="st-tom" style="font-size:11.5px;padding:6px 9px"><option>Premium · Tons neutros</option><option>Clean · Branco + ouro</option><option>Emocional · Escuro + dourado</option></select></div>
+              <button class="btn primary" style="width:100%;margin-top:10px;justify-content:center" onclick="runStudio()">▶ Executar</button>
+            </div>
+            <div class="studio-right">
+              <div class="lbl mb-6">Preview do Criativo</div>
+              <div class="studio-canvas" id="studio-canvas">
+                <div id="canvas-state" style="color:var(--mu);font-size:12px;font-family:'Courier New',monospace">Clique em Executar para começar...</div>
+              </div>
+            </div>
+          </div>
+          <div class="studio-controls">
+            <div class="studio-log" id="studio-log" style="max-height:70px;font-size:10px;flex:1">
+              <div class="terminal-line">> KRATS IA Studio iniciado</div>
+              <div class="terminal-line">> Aguardando parâmetros...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ds-ferramentas" style="display:none">
+        <div class="lbl mb-8">Ferramentas Integradas</div>
+        <div class="tool-grid mb-16">
+          <div class="tool-card" onclick="sn('🎨 Canva aberto em nova aba!')"><div class="tool-icon">🎨</div><div class="tool-name">Canva Pro</div><div class="tool-desc">Templates médicos · Stories · Feed · Anúncios</div></div>
+          <div class="tool-card" onclick="sn('🖼 Adobe Express aberto!')"><div class="tool-icon">✦</div><div class="tool-name">Adobe Express</div><div class="tool-desc">Criativos profissionais · Animações · Vídeo</div></div>
+          <div class="tool-card" onclick="sn('🤖 CapCut aberto!')"><div class="tool-icon">🎬</div><div class="tool-name">CapCut</div><div class="tool-desc">Edição de Reels · Templates virais · Subtítulos</div></div>
+          <div class="tool-card" onclick="sn('🔤 Fontes carregadas!')"><div class="tool-icon">🔤</div><div class="tool-name">Google Fonts</div><div class="tool-desc">Tipografia para saúde · Serifadas e sans</div></div>
+          <div class="tool-card" onclick="sn('🎨 Paleta gerada!')"><div class="tool-icon">🌈</div><div class="tool-name">Coolors</div><div class="tool-desc">Paletas de cor para clínicas médicas</div></div>
+          <div class="tool-card" onclick="sn('📸 Banco de imagens aberto!')"><div class="tool-icon">📸</div><div class="tool-name">Pexels / Unsplash</div><div class="tool-desc">Imagens livres · Médico · Clínica · Estética</div></div>
+        </div>
+        <div class="lbl mb-8">Especificações Técnicas por Formato</div>
+        <div class="grid g3">
+          <div class="card"><div style="font-size:20px;margin-bottom:7px">📱</div><div style="font-size:12.5px;font-weight:700;margin-bottom:5px">Stories / Reels</div><div class="text-xs text-muted" style="line-height:1.7">9:16 · 1080×1920px<br>Vídeo: MP4 H.264 · até 60s<br>Imagem: JPG/PNG · 10MB max<br>Zona segura: 250px top/bottom</div></div>
+          <div class="card"><div style="font-size:20px;margin-bottom:7px">🖼</div><div style="font-size:12.5px;font-weight:700;margin-bottom:5px">Feed / Carrossel</div><div class="text-xs text-muted" style="line-height:1.7">1:1 · 1080×1080px<br>4:5 · 1080×1350px (maior área)<br>Até 10 slides no carrossel<br>JPG/PNG · 30MB max</div></div>
+          <div class="card"><div style="font-size:20px;margin-bottom:7px">🎯</div><div style="font-size:12.5px;font-weight:700;margin-bottom:5px">Anúncio Meta</div><div class="text-xs text-muted" style="line-height:1.7">Preferir 4:5 (1080×1350)<br>Texto: máx 20% da imagem<br>Headline: até 40 caracteres<br>Descrição: até 125 caracteres</div></div>
+        </div>
+      </div>
+
+      <div id="ds-briefing" style="display:none">
+        <div class="card mb-12">
+          <div style="font-size:14px;font-weight:700;margin-bottom:14px">📋 Gerador de Briefing Automático</div>
+          <div class="grid g2 mb-12" style="gap:8px">
+            <div><div class="lbl mb-4">Procedimento</div><select id="b-proc" style="font-size:12px;padding:8px 11px"><option>Rinoplastia</option><option>Lipoaspiração</option><option>Mamoplastia</option><option>Mommy Makeover</option><option>Bléfaroplastia</option></select></div>
+            <div><div class="lbl mb-4">Formato de criativo</div><select id="b-fmt" style="font-size:12px;padding:8px 11px"><option>Story Reel 9:16</option><option>Feed Post 1:1</option><option>Anúncio Meta 4:5</option><option>Carrossel educativo</option></select></div>
+          </div>
+          <button class="btn primary" onclick="gerarBriefing()" style="padding:9px 20px">📋 Gerar Briefing</button>
+          <div id="briefing-result" class="ai-res"><div class="ai-lbl"><div class="ai-dot"></div>KRATS IA — Briefing Gerado</div><div class="ai-text" id="briefing-text"></div></div>
+        </div>
+      </div>
+
+      <div id="ds-diretrizes" style="display:none">
+        <div class="grid g2">
+          <div class="card"><div style="font-size:11px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">✅ Diretrizes — O que usar</div><div class="intel-body" style="line-height:1.8">• Tons neutros: bege, off-white, creme, areia — transmite sofisticação e saúde<br>• Fotografia real do médico ou paciente (com consentimento) — nunca stock genérico<br>• Tipografia serifada para autoridade (Cormorant, Playfair, Garamond)<br>• Espaço negativo generoso — clareza e premium<br>• Iluminação natural ou clínica limpa, sem sombras duras<br>• Paleta: azul/verde para confiança, dourado para premium, branco para higiene<br>• Rostos humanizados — conexão emocional</div></div>
+          <div class="card"><div style="font-size:11px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">❌ Proibido — O que evitar</div><div class="intel-body" style="line-height:1.8">• Vermelho forte, amarelo — urgência inadequada para saúde<br>• Stock photos óbvios — falta credibilidade imediata<br>• Excesso de texto no criativo — Meta penaliza e usuário ignora<br>• Filtros exagerados em fotos de resultado — viola compliance<br>• Antes/depois com seta agressiva ou texto sensacionalista<br>• Fontes condensadas sem hierarquia visual<br>• Clichês: coração, gotas, estetoscópio genérico<br>• Fundo branco puro com foto recortada — parece anúncio barato</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CRM ══════════ -->
+    <div class="view" id="view-crm">
+      <div class="sec-title">CRM <em>de Pacientes</em></div>
+      <div class="sec-desc">Pipeline completo · Jornada do paciente · Temperatura de lead · Procedimentos de interesse</div>
+
+      <div class="grid g4 mb-12">
+        <div class="card"><div class="lbl mb-4">Total Leads</div><div class="big-val text-teal">847</div><div class="delta"><span class="up">↑ 12%</span>este mês</div></div>
+        <div class="card"><div class="lbl mb-4">Em Negociação</div><div class="big-val text-gold">134</div><div class="delta text-xs text-muted">Aguardando resposta</div></div>
+        <div class="card"><div class="lbl mb-4">Agendamentos</div><div class="big-val">312</div><div class="delta"><span class="up">↑ 18%</span>CVR</div></div>
+        <div class="card"><div class="lbl mb-4">Convertidos</div><div class="big-val text-teal">89</div><div class="delta text-xs text-muted">Cirurgias fechadas</div></div>
+      </div>
+
+      <div class="tbl-wrap mb-12">
+        <table>
+          <thead><tr><th>Paciente</th><th>Procedimento</th><th>Canal</th><th>Temperatura</th><th>Estágio</th><th>Ticket Est.</th><th>Último Contato</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ana Carvalho</strong><br><span class="text-xs text-muted">SP · 34 anos</span></td><td>Rinoplastia</td><td>Instagram</td><td><span class="badge b-hot">🔥 Quente</span></td><td><span class="badge b-agen">📅 Agendado</span></td><td class="text-gold fw-700">R$18k</td><td>Hoje</td><td><button class="btn-xs p" onclick="sn('📱 WhatsApp aberto!')">Contatar</button></td></tr>
+            <tr><td><strong>Marcos Souza</strong><br><span class="text-xs text-muted">RJ · 41 anos</span></td><td>Lipoaspiração</td><td>Meta Ads</td><td><span class="badge b-warm">🌡 Morno</span></td><td><span class="badge b-warm">💬 Proposta</span></td><td class="text-gold fw-700">R$14k</td><td>2 dias</td><td><button class="btn-xs" onclick="sn('📋 Follow-up agendado!')">Follow-up</button></td></tr>
+            <tr><td><strong>Juliana Melo</strong><br><span class="text-xs text-muted">SP · 31 anos</span></td><td>Mommy Makeover</td><td>Google</td><td><span class="badge b-hot">🔥 Quente</span></td><td><span class="badge b-agen">🩺 1ª Consulta</span></td><td class="text-gold fw-700">R$32k</td><td>Hoje</td><td><button class="btn-xs p" onclick="sn('📱 WhatsApp aberto!')">Contatar</button></td></tr>
+            <tr><td><strong>Roberto Lima</strong><br><span class="text-xs text-muted">BH · 46 anos</span></td><td>Ginecomastia</td><td>Instagram</td><td><span class="badge b-cold">❄️ Frio</span></td><td><span class="badge b-cold">📧 Nutrição</span></td><td class="text-muted">R$9k est.</td><td>14 dias</td><td><button class="btn-xs" onclick="sn('📧 Sequência de nutrição ativada!')">Nutrir</button></td></tr>
+            <tr><td><strong>Fernanda Costa</strong><br><span class="text-xs text-muted">SP · 38 anos</span></td><td>Mastopexia + Silicone</td><td>Meta Ads</td><td><span class="badge b-conv">✅ Convertido</span></td><td><span class="badge b-conv">🏥 Pós-cirurgia</span></td><td class="text-teal fw-700">R$22k ✓</td><td>Ontem</td><td><button class="btn-xs" onclick="sn('⭐ Pesquisa de satisfação enviada!')">Satisfação</button></td></tr>
+            <tr><td><strong>Carla Nunes</strong><br><span class="text-xs text-muted">RJ · 29 anos</span></td><td>Rinoplastia</td><td>WhatsApp</td><td><span class="badge b-hot">🔥 Quente</span></td><td><span class="badge b-warm">💬 Proposta</span></td><td class="text-gold fw-700">R$18k</td><td>Hoje</td><td><button class="btn-xs p" onclick="sn('📱 WhatsApp aberto!')">Contatar</button></td></tr>
+            <tr><td><strong>Patricia Alves</strong><br><span class="text-xs text-muted">SP · 44 anos</span></td><td>Abdominoplastia</td><td>Google</td><td><span class="badge b-warm">🌡 Morno</span></td><td><span class="badge b-agen">📅 Agendado</span></td><td class="text-gold fw-700">R$16k</td><td>3 dias</td><td><button class="btn-xs" onclick="sn('📋 Lembrete enviado!')">Lembrete</button></td></tr>
+            <tr><td><strong>Diego Santos</strong><br><span class="text-xs text-muted">SP · 36 anos</span></td><td>Lipoaspiração Masc.</td><td>TikTok</td><td><span class="badge b-hot">🔥 Quente</span></td><td><span class="badge b-agen">🩺 1ª Consulta</span></td><td class="text-gold fw-700">R$12k</td><td>Hoje</td><td><button class="btn-xs p" onclick="sn('📱 WhatsApp aberto!')">Contatar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2">
+        <div class="card"><div class="lbl mb-8">Pipeline por procedimento</div>
+          <div class="bm-row"><span class="bm-lbl">Rinoplastia</span><span class="flex"><span class="bm-val text-gold">218 leads</span></span></div>
+          <div class="bm-row"><span class="bm-lbl">Lipoaspiração / Lipoescultura</span><span class="bm-val text-gold">312 leads</span></div>
+          <div class="bm-row"><span class="bm-lbl">Mamoplastia / Mastopexia</span><span class="bm-val">186 leads</span></div>
+          <div class="bm-row"><span class="bm-lbl">Mommy Makeover</span><span class="bm-val">89 leads</span></div>
+          <div class="bm-row"><span class="bm-lbl">Bléfaroplastia</span><span class="bm-val">42 leads</span></div>
+        </div>
+        <div class="card"><div class="lbl mb-8">Sequência de nutrição — Leads frios</div>
+          <div class="bm-row"><span class="bm-lbl">D+0: WhatsApp acolhimento</span><span class="bm-val text-teal">Automático</span></div>
+          <div class="bm-row"><span class="bm-lbl">D+2: E-mail educativo sobre procedimento</span><span class="bm-val text-teal">Automático</span></div>
+          <div class="bm-row"><span class="bm-lbl">D+5: Conteúdo "desmistificação"</span><span class="bm-val text-teal">Automático</span></div>
+          <div class="bm-row"><span class="bm-lbl">D+9: Depoimento de paciente similar</span><span class="bm-val text-gold">Manual</span></div>
+          <div class="bm-row" style="border:0"><span class="bm-lbl">D+14: CTA direto de agendamento</span><span class="bm-val text-gold">Manual</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ FUNIL ══════════ -->
+    <div class="view" id="view-funil">
+      <div class="sec-title">Funil <em>de Conversão</em></div>
+      <div class="sec-desc">Jornada completa do paciente · KPIs por etapa · Oportunidades de melhoria · Específico para plástica</div>
+
+      <div class="grid g2">
+        <div>
+          <div class="lbl mb-8">Funil Cirurgia Plástica — Completo</div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <div class="fstep"><div class="fnum">1</div><div class="finfo"><div class="fname">Impressão / Alcance</div><div class="fdesc">Reel educativo · Carrossel · Story</div></div><div class="fkpi"><div class="fval">2.1M</div><div class="flbl">Impressões</div></div></div>
+            <div class="farrow">↓ CTR 1.6%</div>
+            <div class="fstep"><div class="fnum">2</div><div class="finfo"><div class="fname">Clique / Visita LP</div><div class="fdesc">Landing page · Página de procedimento</div></div><div class="fkpi"><div class="fval">34.2k</div><div class="flbl">Visitas LP</div></div></div>
+            <div class="farrow">↓ CVR LP 1.79%</div>
+            <div class="fstep"><div class="fnum">3</div><div class="finfo"><div class="fname">Lead Captado</div><div class="fdesc">Formulário · WhatsApp · DM</div></div><div class="fkpi"><div class="fval">612</div><div class="flbl">Leads</div><div style="font-size:10px;color:var(--red)">CPL R$68</div></div></div>
+            <div class="farrow">↓ Qualif. 51%</div>
+            <div class="fstep"><div class="fnum">4</div><div class="finfo"><div class="fname">Lead Qualificado</div><div class="fdesc">Atendimento · Nutrição · Saneamento</div></div><div class="fkpi"><div class="fval">312</div><div class="flbl">Qualificados</div></div></div>
+            <div class="farrow">↓ Agendamento 100%</div>
+            <div class="fstep"><div class="fnum">5</div><div class="finfo"><div class="fname">Consulta Agendada</div><div class="fdesc">Confirmação · Lembrete · Preparo</div></div><div class="fkpi"><div class="fval">312</div><div class="flbl">Consultas</div></div></div>
+            <div class="farrow">↓ Conv. Cirurgia 28.5%</div>
+            <div class="fstep" style="border-color:rgba(24,184,150,.3)"><div class="fnum" style="color:var(--teal)">6</div><div class="finfo"><div class="fname">Paciente Convertido</div><div class="fdesc">Cirurgia · Pós-op · Fidelização</div></div><div class="fkpi"><div class="fval" style="color:var(--teal)">89</div><div class="flbl">Cirurgias</div><div style="font-size:10px;color:var(--teal)">R$1.6M Rev.</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl mb-8">Oportunidades por etapa</div>
+          <div class="intel mb-8"><div class="intel-hd"><div class="intel-title" style="color:var(--red)">⚠️ CVR LP baixo (1.79%) — Abaixo do benchmark</div></div><div class="intel-body">Benchmark saúde: 2.5-4%. Ações prioritárias: <strong>1)</strong> Headline com dor específica do paciente acima do fold, <strong>2)</strong> Prova social (foto + nome + depoimento) antes do form, <strong>3)</strong> Botão WhatsApp flutuante, <strong>4)</strong> Formulário máx. 3 campos, <strong>5)</strong> Velocidade &lt;2.5s. Cada 1% de melhoria na CVR = +34 leads/mês sem aumentar verba.</div></div>
+          <div class="intel mb-8"><div class="intel-hd"><div class="intel-title" style="color:var(--gold)">🌡 49% dos leads não qualificam imediatamente</div></div><div class="intel-body">Sequência de nutrição de 14 dias recupera 15-25% desses leads. Gatilho: "você pesquisou sobre [procedimento] mas ainda não agendou sua avaliação. Tenho algo que pode te ajudar a tomar uma decisão mais segura →". Taxa de recuperação media em plástica: 18%.</div></div>
+          <div class="intel mb-8"><div class="intel-hd"><div class="intel-title" style="color:var(--teal)">✅ CVR Consulta→Cirurgia (28.5%) — Acima do mercado</div></div><div class="intel-body">Média do mercado: 20-25%. Manter qualidade de lead no topo do funil para não diluir. Evitar leads de baixa intenção (ex: público muito frio sem filtro). Cada lead ruim que entra consome tempo da recepção e derruba essa taxa.</div></div>
+          <div class="card"><div class="lbl mb-8">KPIs de referência — Cirurgia Plástica</div>
+            <div class="bm-row"><span class="bm-lbl">CVR ideal da Landing Page</span><span class="bm-val text-gold">2.5 - 4%</span></div>
+            <div class="bm-row"><span class="bm-lbl">CPL saudável (Brasil)</span><span class="bm-val text-gold">R$45 - R$90</span></div>
+            <div class="bm-row"><span class="bm-lbl">Taxa de agendamento do lead</span><span class="bm-val text-gold">&gt; 40%</span></div>
+            <div class="bm-row"><span class="bm-lbl">Conv. consulta → cirurgia</span><span class="bm-val text-gold">22 - 30%</span></div>
+            <div class="bm-row" style="border:0"><span class="bm-lbl">Ticket médio Brasil</span><span class="bm-val text-gold">R$8k - R$35k</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ RELATÓRIO ══════════ -->
+    <div class="view" id="view-relatorio">
+      <div class="sec-title">Relatórios <em>& Analytics</em></div>
+      <div class="sec-desc">Performance consolidada · ROI por procedimento · Exportação</div>
+      <div class="grid g4 mb-12">
+        <div class="card"><div class="lbl mb-4">Receita Estimada</div><div class="big-val text-gold">R$1.6M</div><div class="delta"><span class="up">↑ 22%</span>mês ant.</div></div>
+        <div class="card"><div class="lbl mb-4">Verba Investida</div><div class="big-val">R$18.4k</div><div class="delta text-xs text-muted">Mês corrente</div></div>
+        <div class="card"><div class="lbl mb-4">ROAS Total</div><div class="big-val text-teal">4.2×</div><div class="delta"><span class="up">↑ acima bench.</span></div></div>
+        <div class="card"><div class="lbl mb-4">Custo/Cirurgia</div><div class="big-val">R$207</div><div class="delta"><span class="up">↓ 14%</span>otimizado</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><div class="lbl mb-8">ROI por Procedimento</div>
+          <div class="bm-row"><span class="bm-lbl">Lipoaspiração / Lipoescultura</span><span class="bm-val text-gold">ROAS 6.8×</span></div>
+          <div class="bm-row"><span class="bm-lbl">Rinoplastia</span><span class="bm-val text-gold">ROAS 4.1×</span></div>
+          <div class="bm-row"><span class="bm-lbl">Mamoplastia + Mastopexia</span><span class="bm-val text-teal">ROAS 3.9×</span></div>
+          <div class="bm-row"><span class="bm-lbl">Mommy Makeover</span><span class="bm-val text-teal">ROAS 3.2×</span></div>
+          <div class="bm-row" style="border:0"><span class="bm-lbl">Bléfaroplastia</span><span class="bm-val text-red">ROAS 1.9× ⚠️</span></div>
+        </div>
+        <div class="card"><div class="lbl mb-8">Exportar</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <button class="btn" style="justify-content:flex-start" onclick="sn('📄 PDF exportado!')">📄 Relatório Mensal — PDF</button>
+            <button class="btn" style="justify-content:flex-start" onclick="sn('📊 Excel exportado!')">📊 Dados Brutos — Excel</button>
+            <button class="btn" style="justify-content:flex-start" onclick="sn('📧 Enviado ao cliente!')">📧 Enviar ao Cliente</button>
+            <button class="btn primary" style="justify-content:center" onclick="nav('ia')">🤖 Gerar Insights com IA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ IA ══════════ -->
+    <div class="view" id="view-ia">
+      <div class="sec-title">Assistente <em>IA</em></div>
+      <div class="sec-desc">Análise · Copy · Estratégia · Diagnóstico · Powered by Claude · Disponível para todos os squads</div>
+
+      <div class="grid g3 mb-14">
+        <div class="intel" style="cursor:pointer" onclick="setP('Analise o funil de conversão atual (CVR LP 1.79%, CPL R$68) para cirurgia plástica e me dê os 3 principais pontos de melhoria com ações concretas')"><div class="intel-title mb-4" style="font-size:22px">🔍</div><div class="intel-title">Análise de Funil</div><div class="intel-body">Diagnóstico com recomendações</div></div>
+        <div class="intel" style="cursor:pointer" onclick="setP('Crie um copy completo para anúncio Meta Ads de rinoplastia, seguindo as diretrizes do CFM, para público feminino 28-42 anos, foco em resultado natural')"><div class="intel-title mb-4" style="font-size:22px">✍️</div><div class="intel-title">Gerar Copy</div><div class="intel-body">Anúncios em compliance CFM</div></div>
+        <div class="intel" style="cursor:pointer" onclick="setP('Monte uma estrutura de campanha Meta Ads completa para Mommy Makeover: topo, meio e fundo de funil, com públicos, objetivos e copies para cada etapa')"><div class="intel-title mb-4" style="font-size:22px">🏗</div><div class="intel-title">Estrutura de Campanha</div><div class="intel-body">Topo, meio e fundo de funil</div></div>
+        <div class="intel" style="cursor:pointer" onclick="setP('CPL da campanha de bléfaroplastia está em R$91, CTR 1.1%. Diagnóstico completo e plano de otimização para os próximos 14 dias')"><div class="intel-title mb-4" style="font-size:22px">🚨</div><div class="intel-title">Diagnosticar Campanha</div><div class="intel-body">CPL alto · CTR baixo</div></div>
+        <div class="intel" style="cursor:pointer" onclick="setP('Monte um calendário de conteúdo para Instagram de clínica de cirurgia plástica para 30 dias, com tipos de post, copys e hashtags, seguindo as tendências de estética natural 2026')"><div class="intel-title mb-4" style="font-size:22px">📅</div><div class="intel-title">Calendário de Conteúdo</div><div class="intel-body">30 dias · Instagram · Plástica</div></div>
+        <div class="intel" style="cursor:pointer" onclick="setP('Qual a sequência de nutrição de leads ideal para pacientes que visitaram a LP de lipoaspiração há mais de 7 dias sem agendar? Com mensagens de WhatsApp e e-mail')"><div class="intel-title mb-4" style="font-size:22px">🔄</div><div class="intel-title">Nutrição de Leads</div><div class="intel-body">WhatsApp + e-mail · 14 dias</div></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px">💬 Perguntar à IA</div>
+        <textarea id="ia-input" rows="4" placeholder="Ex: Como melhorar o CTR dos anúncios de lipoaspiração? / Crie um briefing para criativo de rinoplastia / Analise a segmentação de público para mamoplastia..."></textarea>
+        <div style="margin-top:9px;display:flex;gap:7px">
+          <button class="btn primary" onclick="askIA()" style="padding:9px 18px">✨ Enviar</button>
+          <button class="btn" onclick="document.getElementById('ia-input').value=''">Limpar</button>
+        </div>
+        <div id="ia-response" class="ai-res"><div class="ai-lbl"><div class="ai-dot"></div>KRATS IA — Respondendo</div><div class="ai-text" id="ia-text"></div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+</div>
+
+<!-- NOTIF -->
+<div class="notif" id="notif"><span id="notif-text"></span></div>
+
+<script>
+const API="https://api.anthropic.com/v1/messages";
+
+// ── NAVIGATION ──
+const TITLES={
+  overview:'Visão Geral <span class="tb-sep">/</span><span class="tb-sub">Saúde & Cirurgia Plástica</span>',
+  intel:'Inteligência <span class="tb-sep">/</span><span class="tb-sub">Mercado & Tendências</span>',
+  trafego:'Tráfego Pago <span class="tb-sep">/</span><span class="tb-sub">Estrutura · Públicos · Cases</span>',
+  copy:'Copy & Conteúdo <span class="tb-sep">/</span><span class="tb-sub">Instagram Ao Vivo · Banco · IA</span>',
+  design:'Design & Criativos <span class="tb-sep">/</span><span class="tb-sub">IA Studio · Ferramentas · Briefings</span>',
+  crm:'CRM Pacientes <span class="tb-sep">/</span><span class="tb-sub">Pipeline · Jornada · Nutrição</span>',
+  funil:'Funil de Conversão <span class="tb-sep">/</span><span class="tb-sub">KPIs · Oportunidades · Benchmarks</span>',
+  relatorio:'Relatórios <span class="tb-sep">/</span><span class="tb-sub">Analytics · ROI · Exportação</span>',
+  ia:'Assistente IA <span class="tb-sep">/</span><span class="tb-sub">Análise · Copy · Estratégia</span>'
+};
+
+function nav(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('on'));
+  document.getElementById('view-'+id).classList.add('on');
+  const item=document.querySelector(`.nav-item[onclick="nav('${id}')"]`);
+  if(item)item.classList.add('on');
+  document.getElementById('tb-title').innerHTML=TITLES[id]||id;
+}
+
+// ── TABS ──
+function switchTab(el,targetId){
+  const tabsParent=el.parentElement;
+  tabsParent.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  // find all sibling tab content panels
+  const content=tabsParent.nextElementSibling;
+  if(!content)return;
+  const allPanels=content.parentElement.querySelectorAll('[id^="ti-"],[id^="tr-"],[id^="cp-"],[id^="ds-"],[id^="banco-"]');
+  allPanels.forEach(p=>p.style.display='none');
+  const target=document.getElementById(targetId);
+  if(target)target.style.display='block';
+}
+
+// ── NOTIFICATION ──
+let nt;
+function sn(msg){
+  const n=document.getElementById('notif');
+  document.getElementById('notif-text').textContent=msg;
+  n.classList.add('show');
+  clearTimeout(nt);
+  nt=setTimeout(()=>n.classList.remove('show'),3000);
+}
+
+// ── AI CALL ──
+async function callAI(prompt,sys){
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+    system:sys||'Você é especialista sênior em marketing médico e tráfego pago para cirurgia plástica no Brasil. Siga as diretrizes do CFM. Responda em português, de forma técnica e direta, sem introduções genéricas. Formate com bullets quando útil.',
+    messages:[{role:'user',content:prompt}]})});
+    const d=await r.json();
+    return d.content?.[0]?.text||'Erro na resposta.';
+  }catch(e){return'Erro de conexão. Configure sua chave de API nas configurações.';}
+}
+
+// ── IA CHAT ──
+async function askIA(){
+  const inp=document.getElementById('ia-input').value.trim();
+  if(!inp){sn('⚠️ Digite uma pergunta primeiro');return;}
+  const res=document.getElementById('ia-response');
+  const txt=document.getElementById('ia-text');
+  res.classList.add('show');txt.textContent='⏳ Processando...';sn('🤖 IA pensando...');
+  txt.textContent=await callAI(inp);
+  sn('✅ Resposta pronta!');
+}
+
+function setP(text){
+  document.getElementById('ia-input').value=text;
+  document.getElementById('ia-input').scrollIntoView({behavior:'smooth'});
+}
+
+// ── COPY GENERATOR ──
+async function gerarCopy(){
+  const proc=document.getElementById('g-proc').value;
+  const tipo=document.getElementById('g-tipo').value;
+  const ctx=document.getElementById('g-ctx').value;
+  const prompt=`Crie ${tipo} para ${proc}. Contexto: ${ctx||'clínica de cirurgia plástica premium no Brasil, médico com 10+ anos de experiência'}. Siga as diretrizes do CFM: sem garantias de resultado, foco em educação, autoridade e acolhimento. Retorne o copy formatado com Headline, Body e CTA.`;
+  const res=document.getElementById('copy-result');
+  const txt=document.getElementById('copy-result-text');
+  res.classList.add('show');txt.textContent='⏳ Gerando...';sn('✍️ Gerando copy...');
+  txt.textContent=await callAI(prompt);
+  sn('✅ Copy gerado!');
+}
+
+// ── BRIEFING GENERATOR ──
+async function gerarBriefing(){
+  const proc=document.getElementById('b-proc').value;
+  const fmt=document.getElementById('b-fmt').value;
+  const prompt=`Crie um briefing criativo completo para: ${fmt} de ${proc}. Inclua: Objetivo do criativo, Mensagem principal, Elementos visuais obrigatórios, Paleta de cores recomendada, Tipografia, Copy headline/body, Referências estéticas, Observações de compliance CFM. Formato estruturado.`;
+  const res=document.getElementById('briefing-result');
+  const txt=document.getElementById('briefing-text');
+  res.classList.add('show');txt.textContent='⏳ Gerando briefing...';sn('📋 Gerando briefing...');
+  txt.textContent=await callAI(prompt,'Você é diretor de criação especializado em marketing médico. Crie briefings detalhados, práticos e alinhados ao CFM. Responda em português, formato estruturado.');
+  sn('✅ Briefing gerado!');
+}
+
+// ── IA STUDIO ──
+let studioRunning=false;
+async function runStudio(){
+  if(studioRunning)return;
+  studioRunning=true;
+  const proc=document.getElementById('st-proc').value;
+  const fmt=document.getElementById('st-fmt').value;
+  const tom=document.getElementById('st-tom').value;
+  const log=document.getElementById('studio-log');
+  const canvas=document.getElementById('canvas-state');
+
+  const lines=[
+    `> Iniciando geração: ${proc}`,
+    `> Formato: ${fmt}`,
+    `> Tom visual: ${tom}`,
+    '> Carregando modelo de composição...',
+    '> Analisando referências de plástica...',
+    '> Aplicando diretrizes CFM...',
+    '> Gerando layout e hierarquia...',
+    '> Processando paleta de cores...',
+    '> Renderizando criativo final...',
+  ];
+  log.innerHTML='';
+
+  for(let i=0;i<lines.length;i++){
+    await new Promise(r=>setTimeout(r,400));
+    const div=document.createElement('div');
+    div.className='terminal-line'+(i===lines.length-1?' gold':'');
+    div.textContent=lines[i];
+    log.appendChild(div);
+    log.scrollTop=log.scrollHeight;
+
+    if(i===4){
+      canvas.style.cssText='color:var(--teal);font-size:11px;font-family:Courier New;text-align:center;padding:10px';
+      canvas.textContent='Analisando padrões visuais de alta conversão...';
+    }
+  }
+
+  // Final canvas render
+  const colors={
+    'Premium · Tons neutros':'linear-gradient(135deg,#1a1a1a,#2a2520)',
+    'Clean · Branco + ouro':'linear-gradient(135deg,#f5f0e8,#e8dcc8)',
+    'Emocional · Escuro + dourado':'linear-gradient(135deg,#0a0a0f,#1a1510)'
+  };
+  const bg=colors[tom]||colors['Premium · Tons neutros'];
+  const textColor=tom.includes('Branco')?'#1a1a1a':'#ede8dc';
+
+  document.getElementById('studio-canvas').style.background=bg;
+  canvas.style.cssText=`color:${textColor};padding:16px;width:100%`;
+  canvas.innerHTML=`
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.6;margin-bottom:8px">${proc.toUpperCase()}</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.3;margin-bottom:8px">Harmonia que<br><em style="color:var(--gold)">transforma</em></div>
+    <div style="font-size:10px;opacity:.6;margin-bottom:12px">Avaliação personalizada → Agende agora</div>
+    <div style="display:inline-block;padding:7px 18px;background:var(--gold);color:#000;border-radius:4px;font-size:11px;font-weight:700">Agendar Avaliação</div>
+    <div style="font-size:9px;opacity:.4;margin-top:8px">CFM · Regulamentação em conformidade</div>
+  `;
+
+  const finalLine=document.createElement('div');
+  finalLine.className='terminal-line gold';
+  finalLine.textContent='> ✅ Criativo gerado com sucesso!';
+  log.appendChild(finalLine);
+
+  sn('✅ Criativo IA Studio concluído!');
+  studioRunning=false;
+}
+
+// ── INIT ──
+document.querySelectorAll('[id^="ti-"]').forEach((t,i)=>{if(i>0)t.style.display='none'});
+document.querySelectorAll('[id^="tr-"]').forEach((t,i)=>{if(i>0)t.style.display='none'});
+document.querySelectorAll('[id^="cp-"]').forEach((t,i)=>{if(i>0)t.style.display='none'});
+document.querySelectorAll('[id^="ds-"]').forEach((t,i)=>{if(i>0)t.style.display='none'});
+document.querySelectorAll('[id^="banco-"]').forEach((t,i)=>{if(i>0)t.style.display='none'});
+</script>
+</body>
+</html>
